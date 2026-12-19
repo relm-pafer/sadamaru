@@ -1,0 +1,661 @@
+:root {
+  --paper: #f6f7f3;
+  --mist: #e3ecea;
+  --ink: #1f3347;
+  --ink-soft: #47596a;
+  --line: #c9d5d3;
+  --field-line: #7d9196;
+  --sea: #2f5b6f;
+  --accent: #b5482a;
+  --accent-dark: #963819;
+
+  --plain: 'Zen Kaku Gothic New', system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: 400 1.0625rem/1.7 var(--plain);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  font-family: var(--plain);
+  font-weight: 500;
+  line-height: 1.25;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: clamp(2rem, 1.4rem + 2.4vw, 3.15rem);
+  line-height: 1.17;
+  letter-spacing: -0.015em;
+}
+
+h2 {
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 2.05rem);
+}
+
+h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+p {
+  margin: 1em 0 0;
+  max-width: 60ch;
+  text-wrap: pretty;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+.wrap {
+  width: min(100% - 2.5rem, 70rem);
+  margin-inline: auto;
+}
+
+.skip {
+  position: absolute;
+  z-index: 2;
+  top: -5rem;
+  left: 1rem;
+  padding: 0.6rem 1rem;
+  background: var(--paper);
+}
+
+.skip:focus {
+  top: 1rem;
+}
+
+/* Details the founders still need to supply */
+.todo {
+  padding: 0.05em 0.4em;
+  border: 1px dashed currentColor;
+  border-radius: 2px;
+  font-size: 0.92em;
+}
+
+/* Buttons */
+
+.button {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--accent);
+  border-radius: 4px;
+  background: var(--accent);
+  color: #fff;
+  font: 700 1.0625rem/1.4 var(--plain);
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.2s, border-color 0.2s;
+}
+
+.button:hover {
+  border-color: var(--accent-dark);
+  background: var(--accent-dark);
+}
+
+.button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.button-quiet {
+  border-color: var(--ink);
+  background: transparent;
+  color: var(--ink);
+}
+
+.button-quiet:hover {
+  border-color: var(--ink);
+  background: var(--ink);
+  color: #fff;
+}
+
+/* Header */
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-block: 1.25rem;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  font: 700 1.2rem/1 var(--plain);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+}
+
+.header nav {
+  display: flex;
+  align-items: center;
+  gap: 1.75rem;
+}
+
+.header nav a {
+  padding-block: 0.5rem;
+  text-decoration: none;
+}
+
+.header nav a:hover {
+  text-decoration: underline;
+}
+
+.header .nav-contact {
+  padding-inline: 1.1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 4px;
+  line-height: 1.3;
+}
+
+.header .nav-lang {
+  font-weight: 700;
+}
+
+/* Hero */
+
+.hero {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(#e6edeb, #f3f5f1 70%);
+}
+
+.hero > .wrap {
+  position: relative;
+  z-index: 1;
+}
+
+.hero-text {
+  padding-block: clamp(2rem, 5vw, 5rem) 23vw;
+}
+
+.hero-text > * {
+  max-width: 41rem;
+}
+
+.lead {
+  max-width: 34rem;
+  font-size: 1.2rem;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+.scene {
+  position: absolute;
+  bottom: -1px;
+  left: 0;
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Sections */
+
+.section {
+  padding-block: clamp(3.5rem, 8vw, 7rem);
+}
+
+#how {
+  padding-top: 0;
+}
+
+.split {
+  display: grid;
+  gap: 3rem clamp(3rem, 7vw, 6rem);
+}
+
+.split h3 {
+  margin-top: 2.25rem;
+}
+
+.ticks {
+  margin: 0.9rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ticks li {
+  position: relative;
+  padding: 0.3rem 0 0.3rem 1.75rem;
+}
+
+.ticks li::before {
+  content: '';
+  position: absolute;
+  top: 1.15em;
+  left: 0;
+  width: 0.9rem;
+  height: 2px;
+  background: var(--accent);
+}
+
+.terms {
+  align-self: start;
+  padding: clamp(1.75rem, 4vw, 2.75rem);
+  border-radius: 4px;
+  background: var(--mist);
+}
+
+.terms h3 {
+  margin: 0;
+  font-size: 1.05rem;
+}
+
+.terms-main {
+  margin-top: 0.5rem;
+  font: 500 1.45rem/1.35 var(--plain);
+  text-wrap: balance;
+}
+
+.terms ul {
+  margin: 1.25rem 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+.terms li {
+  padding-block: 0.8rem;
+  border-top: 1px solid #bccdcb;
+  line-height: 1.55;
+}
+
+/* Steps: two circles, maker and buyer, that gradually meet */
+
+.steps {
+  display: grid;
+  gap: 0.5rem;
+  margin: 2rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.steps li {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  column-gap: 1.25rem;
+  padding: 1.1rem;
+  border-radius: 4px;
+}
+
+.steps svg {
+  grid-row: span 2;
+  width: 100%;
+}
+
+.steps p {
+  margin-top: 0.35rem;
+  line-height: 1.55;
+}
+
+.steps .step-key {
+  background: var(--sea);
+  color: #fff;
+}
+
+.maker {
+  fill: var(--accent);
+}
+
+.buyer {
+  fill: none;
+  stroke: var(--sea);
+  stroke-width: 3;
+}
+
+.step-key .buyer {
+  stroke: #fff;
+}
+
+.link {
+  stroke: var(--sea);
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-dasharray: 0.1 6.5;
+}
+
+.whole {
+  fill: var(--accent);
+  stroke: var(--sea);
+  stroke-width: 3;
+}
+
+.tick {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* Buyers */
+
+.band {
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: var(--mist);
+}
+
+.split-buyers {
+  align-items: center;
+}
+
+.shelf {
+  display: block;
+  width: min(100%, 27rem);
+  height: auto;
+  margin-inline: auto;
+}
+
+.band .button {
+  margin-top: 2rem;
+}
+
+/* About */
+
+.name {
+  display: grid;
+  gap: 2rem;
+  margin: 2.5rem 0;
+}
+
+.name dt {
+  font: 500 clamp(2.75rem, 2rem + 4vw, 5rem)/1 var(--plain);
+  letter-spacing: -0.03em;
+}
+
+.name dd {
+  max-width: 24rem;
+  margin: 1rem 0 0;
+}
+
+.name div:last-child dt {
+  color: var(--accent);
+}
+
+#about {
+  padding-bottom: 0;
+}
+
+.about-text {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+/* Form */
+
+form {
+  display: grid;
+  gap: 1.35rem;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+legend {
+  margin-bottom: 0.5rem;
+  padding: 0;
+}
+
+form label,
+legend {
+  font-weight: 700;
+}
+
+small {
+  color: var(--ink-soft);
+  font-size: 0.9em;
+  font-weight: 400;
+}
+
+.pair {
+  display: grid;
+  gap: 1.35rem;
+}
+
+input:not([type='radio'], [type='checkbox']),
+textarea {
+  display: block;
+  width: 100%;
+  margin-top: 0.35rem;
+  padding: 0.7rem 0.9rem;
+  border: 1px solid var(--field-line);
+  border-radius: 4px;
+  background: #fff;
+  color: inherit;
+  font: 400 1.0625rem/1.5 var(--plain);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.role,
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.role legend {
+  float: left;
+  width: 100%;
+  margin: 0 0 -0.1rem;
+}
+
+.role label,
+.chips label {
+  position: relative;
+}
+
+.role input,
+.chips input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.role span,
+.chips span {
+  display: block;
+  padding: 0.5rem 1.15rem;
+  border: 1px solid var(--field-line);
+  border-radius: 4px;
+  background: #fff;
+  font-weight: 400;
+}
+
+.role input:checked + span,
+.chips input:checked + span {
+  border-color: var(--sea);
+  background: var(--sea);
+  color: #fff;
+}
+
+.role input:focus-visible + span,
+.chips input:focus-visible + span {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+}
+
+form .button {
+  justify-self: start;
+}
+
+form p {
+  margin: 0;
+}
+
+#form-status:empty {
+  display: none;
+}
+
+#form-status {
+  font-weight: 700;
+}
+
+#form-status.is-error {
+  color: var(--accent-dark);
+}
+
+.fine {
+  color: var(--ink-soft);
+  font-size: 0.95rem;
+}
+
+/* Footer */
+
+.footer {
+  padding-block: 2.75rem;
+  background: var(--ink);
+  color: #e3ecea;
+}
+
+.footer p {
+  margin: 0 0 1.25rem;
+}
+
+.footer nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.5rem;
+}
+
+.footer nav a {
+  padding-block: 0.25rem;
+}
+
+/* Privacy policy */
+
+.prose {
+  padding-block: 2rem 5rem;
+}
+
+.prose h2 {
+  margin-top: 2.5rem;
+  font-size: 1.45rem;
+}
+
+.prose li {
+  max-width: 60ch;
+  margin-top: 0.6rem;
+}
+
+@media (max-width: 59.99rem) {
+  .header nav {
+    gap: 1rem;
+  }
+
+  .header nav a:not(.nav-contact, .nav-lang) {
+    display: none;
+  }
+}
+
+@media (max-width: 24rem) {
+  .header .brand {
+    gap: 0.5rem;
+    font-size: 1.05rem;
+  }
+
+  .header .nav-contact {
+    padding-inline: 0.8rem;
+  }
+}
+
+/* On phones the scene sits below the text, framed on the boat and sun */
+@media (max-width: 40rem) {
+  .hero-text {
+    padding-block: 1.5rem 0;
+  }
+
+  .scene {
+    position: relative;
+    left: calc(50% - 588px);
+    width: 942px;
+    height: 340px;
+    margin-top: -2.5rem;
+  }
+}
+
+@media (min-width: 48rem) {
+  .pair {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .name {
+    grid-template-columns: auto 1fr;
+    column-gap: clamp(3rem, 8vw, 7rem);
+  }
+}
+
+@media (min-width: 60rem) {
+  .split {
+    grid-template-columns: 1.15fr 1fr;
+  }
+
+  .split-buyers {
+    grid-template-columns: 1fr 1.1fr;
+  }
+
+  .split-contact {
+    grid-template-columns: 1fr 1.5fr;
+  }
+
+  .steps {
+    grid-template-columns: repeat(5, 1fr);
+    margin-inline: -1.25rem;
+  }
+
+  .steps li {
+    display: block;
+    padding: 1.5rem 1.25rem;
+  }
+
+  .steps svg {
+    width: 6rem;
+    margin-bottom: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

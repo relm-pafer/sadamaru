@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 520">
+        <defs>
+          <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a9c0c3" />
+            <stop offset="1" stop-color="#2f5b6f" />
+          </linearGradient>
+          <linearGradient id="shore-far" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#bccccd" />
+            <stop offset="1" stop-color="#dde5e3" />
+          </linearGradient>
+          <linearGradient id="shore-near" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#7f9ba2" />
+            <stop offset="1" stop-color="#b3c5c7" />
+          </linearGradient>
+        </defs>
+
+        <circle cx="1010" cy="218" r="58" fill="#c9593a" />
+
+        <!-- Shorelines, fading into mist at the water -->
+        <path
+          fill="url(#shore-far)"
+          d="M0 262c120-14 210-34 330-30 130 4 190 34 320 38 120 4 190-18 310-16 150 2 250 30 480 18v60H0Z"
+        />
+        <path
+          fill="url(#shore-near)"
+          d="M0 276c90-10 170-12 250-4 100 10 170 24 290 36v12H0ZM1440 252c-80 0-130 14-190 28-60 12-110 18-170 28v12h360Z"
+        />
+
+        <path fill="url(#sea)" d="M0 308h1440v212H0Z" />
+        <g stroke="#f6f7f3" stroke-width="1.5" opacity=".6">
+          <path d="M962 322h96M976 334h68M956 348h44M1014 348h50M988 364h44M1000 382h22" />
+        </g>
+
+        <!-- Boat -->
+        <path fill="#f6f7f3" d="M803 262c20 20 30 44 32 72h-32Z" />
+        <path fill="#dfe6e3" d="M799 274c-14 16-22 36-24 60h24Z" />
+        <path fill="#1f3347" d="M800 254h2v86h-2ZM766 340h76c-5 8-12 12-22 12h-36c-9 0-15-4-18-12Z" />
+      </svg>
