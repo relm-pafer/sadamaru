@@ -220,6 +220,74 @@ a {
   height: auto;
 }
 
+/* Harbour motion. --sail runs from 0 to 1 as the hero scrolls away (main.js) */
+
+.glint {
+  opacity: 0.6;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sun,
+  .glint,
+  .boat {
+    transition:
+      transform 0.5s cubic-bezier(0.2, 0.7, 0.3, 1),
+      opacity 0.5s;
+  }
+
+  .sun {
+    transform: translate(calc(var(--sail, 0) * -300px), calc(var(--sail, 0) * 34px));
+  }
+
+  .glint {
+    transform: translateX(calc(var(--sail, 0) * -300px));
+    opacity: calc(0.6 - var(--sail, 0) * 0.35);
+  }
+
+  .boat {
+    transform: translateX(calc(var(--sail, 0) * 280px));
+  }
+
+  /* One soft swell when the page opens, then still water */
+  .boat-rock {
+    transform-box: fill-box;
+    transform-origin: 50% 95%;
+    animation: rock 6s ease-in-out;
+  }
+
+  .swell {
+    animation: swell 6s ease-in-out;
+  }
+
+  .ripples {
+    animation: ripple 6s ease-in-out;
+  }
+}
+
+@keyframes rock {
+  0%, 100% { transform: none; }
+  14% { transform: translateY(-3px) rotate(-3deg); }
+  32% { transform: translateY(1px) rotate(2.4deg); }
+  50% { transform: translateY(-2px) rotate(-1.6deg); }
+  68% { transform: rotate(1deg); }
+  84% { transform: rotate(-0.4deg); }
+}
+
+@keyframes swell {
+  0%, 32%, 68%, 100% { transform: none; }
+  14% { transform: translateY(-4px); }
+  50% { transform: translateY(-2px); }
+}
+
+@keyframes ripple {
+  0%, 100% { transform: none; }
+  14% { transform: translateX(-16px); }
+  32% { transform: translateX(13px); }
+  50% { transform: translateX(-9px); }
+  68% { transform: translateX(5px); }
+  84% { transform: translateX(-2px); }
+}
+
 /* Sections */
 
 .section {
