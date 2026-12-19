@@ -21,13 +21,13 @@ const messages = {
 }
 const text = messages[document.documentElement.lang]
 
-// Scrolling sails the boat right while the sun drifts left
+// Scrolling sails the boat from one harbour to the other while the sun drifts left
 const hero = document.querySelector('.hero')
 let framePending = false
 
 function updateSail() {
   framePending = false
-  const progress = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.8)))
+  const progress = Math.min(1, Math.max(0, window.scrollY / (hero.offsetHeight * 0.58)))
   hero.style.setProperty('--sail', progress.toFixed(3))
 }
 

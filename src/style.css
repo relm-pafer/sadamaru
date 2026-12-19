@@ -222,6 +222,27 @@ a {
 
 /* Harbour motion. --sail runs from 0 to 1 as the hero scrolls away (main.js) */
 
+/* The drawing is cropped on phones, so both harbours move in to stay visible */
+.scene {
+  --home: 0px;
+  --away: 0px;
+}
+
+@media (max-width: 40rem) {
+  .scene {
+    --home: calc(830px - 76.5vw);
+    --away: calc(76.5vw - 470px);
+  }
+}
+
+.harbour-home {
+  transform: translateX(var(--home));
+}
+
+.harbour-away {
+  transform: translateX(var(--away));
+}
+
 .glint {
   opacity: 0.6;
 }
@@ -245,7 +266,10 @@ a {
   }
 
   .boat {
-    transform: translateX(calc(var(--sail, 0) * 280px));
+    /* Pier to pier: the boat is drawn mid-sea, 570 right of home and 402 left of away */
+    --from: calc(var(--home) - 570px);
+    --to: calc(var(--away) + 402px);
+    transform: translateX(calc(var(--from) + (var(--to) - var(--from)) * var(--sail, 0)));
   }
 
   /* One soft swell when the page opens, then still water */

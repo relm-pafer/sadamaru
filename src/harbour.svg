@@ -41,10 +41,34 @@
           <path d="M962 322h96M976 334h68M956 348h44M1014 348h50M988 364h44M1000 382h22" />
         </g>
 
+        <!-- Home harbour: a row of sheds -->
+        <g class="harbour-home">
+          <path fill="#4a6d7c" d="M0 318v-30l23-18 23 18v30ZM110 318v-20l16-13 16 13v20Z" />
+          <path fill="#e3ebe8" d="M52 318v-34l26-21 26 21v34Z" />
+          <path fill="#27485a" d="M71 318v-18h14v18ZM0 318h156v22H0Z" />
+          <path fill="none" stroke="#27485a" stroke-width="4" d="M156 322h80" />
+          <path fill="none" stroke="#27485a" stroke-width="2" d="M176 322v22M196 322v22M216 322v22M232 344v-48" />
+          <circle cx="232" cy="294" r="3.500" fill="#c9593a" />
+        </g>
+
+        <!-- Destination harbour: a larger port with a crane -->
+        <g class="harbour-away">
+          <path fill="#e3ebe8" d="M1304 318v-38h34v38Z" />
+          <path fill="#4a6d7c" d="M1344 318v-58h40v58Z" />
+          <path fill="#5f808b" d="M1390 318v-44h50v44Z" />
+          <path fill="none" stroke="#a9c0c3" stroke-width="2" d="M1351 271h26M1351 281h26M1351 291h26M1351 301h26" />
+          <path fill="none" stroke="#4a6d7c" stroke-width="2" d="M1310 290h22M1310 300h22" />
+          <path fill="none" stroke="#27485a" stroke-width="2" stroke-linejoin="round" d="M1290 318v-78l-34 12h52l-18-12M1264 252v18" />
+          <path fill="#27485a" d="M1284 318h156v22h-156Z" />
+          <path fill="none" stroke="#27485a" stroke-width="4" d="M1204 322h80" />
+          <path fill="none" stroke="#27485a" stroke-width="2" d="M1264 322v22M1244 322v22M1224 322v22M1208 344v-48" />
+          <circle cx="1208" cy="294" r="3.500" fill="#c9593a" />
+        </g>
+
         <!-- Boat: outer group sails with the scroll, inner group rocks on load -->
-        <g class="boat"><g class="boat-rock">
-        <path fill="#f6f7f3" d="M803 262c20 20 30 44 32 72h-32Z" />
-        <path fill="#dfe6e3" d="M799 274c-14 16-22 36-24 60h24Z" />
+        <g class="boat"><g class="boat-rock"><g transform="translate(1608 0) scale(-1 1)">
+        <path fill="#f6f7f3" d="M801 260c21 20 32 45 34 74h-34Z" />
+        <path fill="#dfe6e3" d="M801 272c-15 16-24 37-26 62h26Z" />
         <path fill="#1f3347" d="M800 254h2v86h-2ZM766 340h76c-5 8-12 12-22 12h-36c-9 0-15-4-18-12Z" />
-        </g></g>
+        </g></g></g>
       </svg>
